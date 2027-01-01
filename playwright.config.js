@@ -1,0 +1,2 @@
+const {defineConfig}=require("@playwright/test");
+module.exports=defineConfig({testDir:"./tests",projects:[{name:"chromium",use:{browserName:"chromium"}}],timeout:30000,use:{baseURL:"http://localhost:5173",trace:"on-first-retry"},webServer:[{command:"npm run dev --prefix backend",url:"http://localhost:5000/api/health",reuseExistingServer:!process.env.CI,timeout:30000},{command:"npm run dev --prefix frontend -- --host 127.0.0.1",url:"http://localhost:5173",reuseExistingServer:!process.env.CI,timeout:30000}],reporter:[["list"],["html",{open:"never"}]]});
